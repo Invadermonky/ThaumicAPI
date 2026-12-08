@@ -12,6 +12,7 @@ import net.minecraftforge.fml.common.network.simpleimpl.IMessageHandler;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
+import thaumcraft.client.lib.events.ShaderHandler;
 import thaumcraft.common.config.ModConfig;
 import thaumcraft.common.lib.SoundsTC;
 
@@ -50,6 +51,7 @@ public class MessageWarpEvent implements IMessage {
                     message.warpEvent.playClientEventSound(player, message.playerWarp);
                     message.warpEvent.performWarpEvent(player, message.playerWarp);
                     if(!ModConfig.CONFIG_GRAPHICS.nostress) {
+                        ShaderHandler.warpVignette = 100;
                         player.world.playSound(player.posX, player.posY, player.posZ, SoundsTC.heartbeat, SoundCategory.AMBIENT, 1.0f, 1.0f, false);
                     }
                 });
