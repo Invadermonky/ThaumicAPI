@@ -10,7 +10,7 @@ import net.minecraftforge.fml.common.eventhandler.Cancelable;
 /**
  * Fired whenever a taint block searches for a nearby Taint Seed.
  * <p>
- * This event is {@link Cancelable}.<br>
+ * This event is not {@link Cancelable}.<br>
  * This event does not have a {@link Result}.<br>
  * This event is fired on the {@link MinecraftForge#EVENT_BUS}
  */
