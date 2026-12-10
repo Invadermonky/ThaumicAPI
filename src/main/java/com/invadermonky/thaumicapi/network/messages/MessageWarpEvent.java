@@ -51,8 +51,12 @@ public class MessageWarpEvent implements IMessage {
                     message.warpEvent.playClientEventSound(player, message.playerWarp);
                     message.warpEvent.performWarpEvent(player, message.playerWarp);
                     if(!ModConfig.CONFIG_GRAPHICS.nostress) {
-                        ShaderHandler.warpVignette = 100;
-                        player.world.playSound(player.posX, player.posY, player.posZ, SoundsTC.heartbeat, SoundCategory.AMBIENT, 1.0f, 1.0f, false);
+                        if(message.warpEvent.doVignetteEffect()) {
+                            ShaderHandler.warpVignette = 100;
+                        }
+                        if(message.warpEvent.playHeartbeatSound()) {
+                            player.world.playSound(player.posX, player.posY, player.posZ, SoundsTC.heartbeat, SoundCategory.AMBIENT, 1.0f, 1.0f, false);
+                        }
                     }
                 });
             }

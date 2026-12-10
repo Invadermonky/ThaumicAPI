@@ -1,4 +1,12 @@
 # Changelog
+## [1.3.0]
+### Added
+- Added missing warp event vignette (screen darkening effect) whenever a warp event fires.
+### Changed
+- The warp event heartbeat sound effect is now controlled from a check within the `IWarpEvent` interface.
+
+---
+
 ## [1.2.0]
 ### Added
 - Added `ThamicAPIClient` for api access to client-side methods

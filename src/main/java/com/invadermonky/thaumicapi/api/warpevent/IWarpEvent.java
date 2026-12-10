@@ -71,6 +71,22 @@ public interface IWarpEvent {
     }
 
     /**
+     * Return true if this event should do the Vignette effect when it fires. This will only
+     * activate if {@link CONFIG_GRAPHICS#nostress} is set to true.
+     */
+    default boolean doVignetteEffect() {
+        return true;
+    }
+
+    /**
+     * Return true if this event should play the Heartbeat sound effect when it fires. This
+     * will only activate if {@link CONFIG_GRAPHICS#nostress} is set to true.
+     */
+    default boolean playHeartbeatSound() {
+        return true;
+    }
+
+    /**
      * Whether this warp event is enabled. Returning false with this method will fully
      * disable the event, such as with configuration toggles.
      * <p>
