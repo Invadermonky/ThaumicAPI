@@ -5,7 +5,7 @@
 - Added `ITaintedBiome` for defining biomes that should generate with a minimum amount of flux.
 - Added `IInfusionAltarAgument` and `ThaumicAPI#addInfusionAugmentBlock(Block,int,float)` used to define blocks that modify infusion altar crafting speed and essentia cost.
 ### Changed
-- The warp event heartbeat sound effect is now controlled from a check within the `IWarpEvent` interface.
+- The warp event heartbeat sound effect is now controlled from a check within the `IWarpEvent` interface. No changes are needed for existing warp events.
 
 ---
 
