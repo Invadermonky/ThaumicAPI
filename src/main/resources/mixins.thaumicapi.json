@@ -8,14 +8,15 @@
   "mixins": [
     "block.BlockSmelterAuxMixin" ,
     "block.BlockSmelterVentMixin" ,
-    "events.events.PlayerEventsMixin" ,
-    "events.events.WarpEventsMixin" ,
+    "events.PlayerEventsMixin" ,
+    "events.WarpEventsMixin" ,
     "items.CasterManagerMixin" ,
     "tile.TileAlembicAccessor" ,
     "tile.TileInfusionMatrixMixin" ,
     "tile.TileSmelterMixin" ,
     "tile.TileVoidSiphonMixin" ,
-    "world.AuraHandlerMixin"
+    "world.AuraHandlerMixin" ,
+    "world.TaintHelperMixin"
   ] ,
   "server": [] ,
   "client": []

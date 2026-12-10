@@ -4,8 +4,11 @@
 - Added missing warp event vignette (screen darkening effect) whenever a warp event fires.
 - Added `ITaintedBiome` for defining biomes that should generate with a minimum amount of flux.
 - Added `IInfusionAltarAgument` and `ThaumicAPI#addInfusionAugmentBlock(Block,int,float)` used to define blocks that modify infusion altar crafting speed and essentia cost.
+- Added `SustainTaintEvent` for controlling when and how taint taint blocks revert to normal blocks.
+- Added `TaintFibreSpreadEvent` for controlling taint spread in the world.
 ### Changed
 - The warp event heartbeat sound effect is now controlled from a check within the `IWarpEvent` interface. No changes are needed for existing warp events.
+- Moved `PlayerWarpEvent` to API to maintain event standards
 
 ---
 
