@@ -44,7 +44,7 @@ public abstract class AbstractItemCasterDyeable extends AbstractItemCaster imple
     /**
      * Gets the current item dye color.
      */
-    @SuppressWarnings("CosntantConditions")
+    @SuppressWarnings("ConstantConditions")
     @Override
     public int getDyedColor(ItemStack stack) {
         if (stack.getTagCompound() == null || !stack.getTagCompound().hasKey("color", Constants.NBT.TAG_INT)) {
