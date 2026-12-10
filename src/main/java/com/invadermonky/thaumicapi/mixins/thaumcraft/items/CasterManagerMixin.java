@@ -23,8 +23,8 @@ public class CasterManagerMixin {
                     ordinal = 0
             )
     )
-    private static void getBaubleNbtVisDiscount(EntityPlayer player, CallbackInfoReturnable<Float> cir, @Local(ordinal = 0) IInventory baublesInv,
-                                                @Local(ordinal = 1) int slot, @Local(ordinal = 0) LocalIntRef totalRef) {
+    private static void getBaubleNbtVisDiscountTAPI(EntityPlayer player, CallbackInfoReturnable<Float> cir, @Local(ordinal = 0) IInventory baublesInv,
+                                                    @Local(ordinal = 1) int slot, @Local(ordinal = 0) LocalIntRef totalRef) {
         ItemStack baubleStack = baublesInv.getStackInSlot(slot);
         int discount = ItemHelper.getNbtVisDiscount(baubleStack);
         if(discount != 0) {
@@ -40,7 +40,7 @@ public class CasterManagerMixin {
                     ordinal = 0
             )
     )
-    private static void getArmorNbtVisDiscount(EntityPlayer player, CallbackInfoReturnable<Float> cir, @Local(ordinal = 0) LocalIntRef totalRef) {
+    private static void getArmorNbtVisDiscountTAPI(EntityPlayer player, CallbackInfoReturnable<Float> cir, @Local(ordinal = 0) LocalIntRef totalRef) {
         int discount = 0;
         for(EntityEquipmentSlot slot : EntityEquipmentSlot.values()) {
             ItemStack stack = player.getItemStackFromSlot(slot);

@@ -23,7 +23,7 @@ public abstract class TileVoidSiphonMixin extends TileThaumcraftInventory implem
     }
 
     @ModifyConstant(method = "update", constant = @Constant(intValue = 2000), remap = true)
-    private int modifyProgressRequired(int constant) {
+    private int modifyProgressRequiredTAPI(int constant) {
         return this.getMaxImpetusStored();
     }
 

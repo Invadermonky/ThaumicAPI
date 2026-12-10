@@ -44,7 +44,7 @@ public abstract class TileSmelterMixin extends TileThaumcraftInventory {
                     target = "Lthaumcraft/api/aura/AuraHelper;polluteAura(Lnet/minecraft/world/World;Lnet/minecraft/util/math/BlockPos;FZ)V"
             )
     )
-    private void overwriteSmelterVentBehavior(CallbackInfo ci, @Local(ordinal = 0) int flux, @Local(ordinal = 1) LocalIntRef pollution) {
+    private void overwriteSmelterVentBehaviorTAPI(CallbackInfo ci, @Local(ordinal = 0) int flux, @Local(ordinal = 1) LocalIntRef pollution) {
         int newPollution = 0;
         for(int i = 0; i < flux; i++) {
             for(EnumFacing face : EnumFacing.HORIZONTALS) {
@@ -80,7 +80,7 @@ public abstract class TileSmelterMixin extends TileThaumcraftInventory {
                     target = "Lthaumcraft/common/lib/utils/BlockStateUtils;getFacing(I)Lnet/minecraft/util/EnumFacing;"
             )
     )
-    private void overwriteSmelterAuxBehavior(CallbackInfo ci, @Local(ordinal = 0)LocalRef<EnumFacing> faceRef) {
+    private void overwriteSmelterAuxBehaviorTAPI(CallbackInfo ci, @Local(ordinal = 0)LocalRef<EnumFacing> faceRef) {
         EnumFacing smelterFacing = BlockStateUtils.getFacing(this.getBlockMetadata());
         if(smelterFacing != faceRef.get()) {
             BlockPos checkPos = this.pos.offset(faceRef.get());

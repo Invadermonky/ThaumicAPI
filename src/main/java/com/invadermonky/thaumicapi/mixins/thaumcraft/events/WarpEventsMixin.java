@@ -1,4 +1,4 @@
-package com.invadermonky.thaumicapi.mixins.thaumcraft.events.events;
+package com.invadermonky.thaumicapi.mixins.thaumcraft.events;
 
 import com.invadermonky.thaumicapi.warpevents.WarpEventHandler;
 import net.minecraft.entity.player.EntityPlayer;
@@ -11,7 +11,7 @@ import thaumcraft.common.lib.events.WarpEvents;
 @Mixin(value = WarpEvents.class, remap = false)
 public class WarpEventsMixin {
     @Inject(method = "checkWarpEvent", at = @At("HEAD"), cancellable = true)
-    private static void tapiOverhaulWarpEvents(EntityPlayer player, CallbackInfo ci) {
+    private static void overhaulWarpEventsTAPI(EntityPlayer player, CallbackInfo ci) {
         WarpEventHandler.checkWarpEvent(player);
         ci.cancel();
     }

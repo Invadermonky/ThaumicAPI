@@ -1,4 +1,4 @@
-package com.invadermonky.thaumicapi.events;
+package com.invadermonky.thaumicapi.api.event.player;
 
 import com.invadermonky.thaumicapi.api.warpevent.IWarpEvent;
 import net.minecraft.entity.player.EntityPlayer;

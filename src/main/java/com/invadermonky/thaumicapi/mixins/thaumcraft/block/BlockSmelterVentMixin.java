@@ -24,7 +24,7 @@ public abstract class BlockSmelterVentMixin extends Block implements ISmelterVen
     }
 
     @ModifyReturnValue(method = "canPlaceBlockOnSide", at = @At("RETURN"), remap = true)
-    public boolean fixAuxPlacementMixin(boolean original, @Local(argsOnly = true, ordinal = 0) World world, @Local(argsOnly = true, ordinal = 0) BlockPos pos, @Local(argsOnly = true, ordinal = 0) EnumFacing side) {
+    public boolean fixAuxPlacementTAPI(boolean original, @Local(argsOnly = true, ordinal = 0) World world, @Local(argsOnly = true, ordinal = 0) BlockPos pos, @Local(argsOnly = true, ordinal = 0) EnumFacing side) {
         if(!original) {
             BlockPos placePos = pos.offset(side.getOpposite());
             IBlockState placeOn = world.getBlockState(placePos);
