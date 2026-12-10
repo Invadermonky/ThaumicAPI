@@ -28,7 +28,7 @@ public class AuraHandlerMixin {
         if(biome instanceof ITaintedBiome) {
             flux = base * MathHelper.clamp(((ITaintedBiome) biome).getBaseFluxConcentration(), 0, 1.0f);
             vis = base - flux;
-            AuraHandler.addAuraChunk(dim, chunk, base, vis, flux);
         }
+        AuraHandler.addAuraChunk(dim, chunk, base, vis, flux);
     }
 }
