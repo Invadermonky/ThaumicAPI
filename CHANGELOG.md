@@ -2,6 +2,7 @@
 ## [1.3.0]
 ### Added
 - Added missing warp event vignette (screen darkening effect) whenever a warp event fires.
+- Added `ITaintedBiome` for defining biomes that should generate with a minimum amount of flux.
 ### Changed
 - The warp event heartbeat sound effect is now controlled from a check within the `IWarpEvent` interface.
 

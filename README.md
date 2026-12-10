@@ -3,6 +3,7 @@
 
 ### New Features
 - Adds [`ISmelterAuxiliary`](https://github.com/Invadermonky/ThaumicAPI/blob/master/src/main/java/com/invadermonky/thaumicapi/api/block/ISmelterAuxiliary.java) and [`ISmelterVent`](https://github.com/Invadermonky/ThaumicAPI/blob/master/src/main/java/com/invadermonky/thaumicapi/api/block/ISmelterVent.java), allowing smelter addon creation.
+- Adds [`ITaintedBiome`](), allowing the creation of biomes that have a minimum amount of flux when they are generated.
 - Adds [`@WarpEvent`](https://github.com/Invadermonky/ThaumicAPI/blob/master/src/main/java/com/invadermonky/thaumicapi/api/warpevent/WarpEvent.java) functional registry interface and [`IWarpEvent`](https://github.com/Invadermonky/ThaumicAPI/blob/master/src/main/java/com/invadermonky/thaumicapi/api/warpevent/IWarpEvent.java) interface allowing the creation of new Thaumcraft Warp Events.
 - Adds `/tapi warpevent` command, allowing users to manually trigger specific warp events.
 - Adds JEI [`IIngredientType`](https://github.com/Invadermonky/ThaumicAPI/blob/master/src/main/java/com/invadermonky/thaumicapi/api/ThaumicAPIJEIPlugin.java) for AspectLists, allowing developers to easily draw aspects into JEI handlers. Includes built-in integration for ThaumicJEI.

@@ -13,7 +13,8 @@
     "items.CasterManagerMixin" ,
     "tile.TileAlembicAccessor" ,
     "tile.TileSmelterMixin" ,
-    "tile.TileVoidSiphonMixin"
+    "tile.TileVoidSiphonMixin" ,
+    "world.AuraHandlerMixin"
   ] ,
   "server": [] ,
   "client": []
