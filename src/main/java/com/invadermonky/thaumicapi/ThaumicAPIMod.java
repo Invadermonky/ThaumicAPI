@@ -2,9 +2,11 @@ package com.invadermonky.thaumicapi;
 
 import com.invadermonky.thaumicapi.api.impetus.CapabilityImpetusHandler;
 import com.invadermonky.thaumicapi.commands.CommandThaumicAPI;
+import com.invadermonky.thaumicapi.infusion.augments.InfusionAltarAugments;
 import com.invadermonky.thaumicapi.network.NetworkHandlerTAPI;
 import com.invadermonky.thaumicapi.warpevents.WarpEventRegistry;
 import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLServerStartingEvent;
 import org.apache.logging.log4j.LogManager;
@@ -32,6 +34,11 @@ public class ThaumicAPIMod {
         NetworkHandlerTAPI.init();
         CapabilityImpetusHandler.register();
         WarpEventRegistry.loadFromDataTable(event.getAsmData());
+    }
+
+    @Mod.EventHandler
+    public void init(FMLInitializationEvent event) {
+        InfusionAltarAugments.registerDefaultAugments();
     }
 
     @Mod.EventHandler

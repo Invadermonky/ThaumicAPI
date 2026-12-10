@@ -2,9 +2,11 @@ package com.invadermonky.thaumicapi.api;
 
 import baubles.api.BaubleType;
 import baubles.api.IBauble;
+import com.invadermonky.thaumicapi.infusion.augments.InfusionAltarAugments;
 import com.invadermonky.thaumicapi.infusion.enchantments.InfusionEnchantmentHelper;
 import com.invadermonky.thaumicapi.utils.helpers.ItemHelper;
 import com.invadermonky.thaumicapi.utils.helpers.ResearchHelper;
+import net.minecraft.block.Block;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.item.ItemArmor;
@@ -79,5 +81,20 @@ public class ThaumicAPI {
      */
     public static ResearchCategory[] getResearchCategories() {
         return ResearchHelper.getResearchCategories();
+    }
+
+    /**
+     * Registers a block that will act as an augment to the infusion altar. Specifically, these
+     * are the blocks placed below the pillars that increase or decrease infusion altar crafting
+     * speed and essentia cost.
+     *
+     * @param block The block object
+     * @param cycleTimeModifier The cycle time modifier, in ticks. Positive values increase
+     *                          crafting time, negative values reduce crafting time.
+     * @param costModifier The crafting cost modifier. Positive values increase essentia cost,
+     *                     negative values decrease crafting cost.
+     */
+    public static void addInfusionAugmentBlock(Block block, int cycleTimeModifier, float costModifier) {
+        InfusionAltarAugments.addInfusionAugmentBlock(block, cycleTimeModifier, costModifier);
     }
 }

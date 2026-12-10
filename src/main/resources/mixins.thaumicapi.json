@@ -12,6 +12,7 @@
     "events.events.WarpEventsMixin" ,
     "items.CasterManagerMixin" ,
     "tile.TileAlembicAccessor" ,
+    "tile.TileInfusionMatrixMixin" ,
     "tile.TileSmelterMixin" ,
     "tile.TileVoidSiphonMixin" ,
     "world.AuraHandlerMixin"
