@@ -28,7 +28,8 @@ public class TileInfusionMatrixMixin {
             at = @At(
                     value = "INVOKE",
                     target = "Lnet/minecraft/world/World;getBlockState(Lnet/minecraft/util/math/BlockPos;)Lnet/minecraft/block/state/IBlockState;",
-                    ordinal = 15
+                    ordinal = 15,
+                    remap = true
             )
     )
     private IBlockState overwriteInfusionAugmentCheckTAPI(World world, BlockPos pos) {

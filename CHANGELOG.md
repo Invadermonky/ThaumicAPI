@@ -1,4 +1,14 @@
 # Changelog
+## [1.3.1]
+### Added
+- Added checks and error messages for invalid infusion altar augment values
+### Changed
+- Changed the order of infusion altar augments so registered values can override `IInfusionAltarAugment` values
+### Fixed
+- Fixed mixin remap issue preventing infusion altar augments working in obfuscated environments
+
+---
+
 ## [1.3.0]
 ### Added
 - Added missing warp event vignette (screen darkening effect) whenever a warp event fires.
