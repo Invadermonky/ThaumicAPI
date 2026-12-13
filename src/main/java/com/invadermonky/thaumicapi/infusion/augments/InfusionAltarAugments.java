@@ -4,6 +4,7 @@ import com.invadermonky.thaumicapi.ThaumicAPIMod;
 import com.invadermonky.thaumicapi.api.block.IInfusionAltarAugment;
 import net.minecraft.block.Block;
 import net.minecraft.block.state.IBlockState;
+import net.minecraft.init.Blocks;
 import net.minecraft.util.Tuple;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
@@ -16,6 +17,11 @@ public class InfusionAltarAugments {
     private static final Map<Block, Tuple<Integer, Float>> INFUSION_ALTAR_AUGMENTS = new HashMap<>();
 
     public static void addInfusionAugmentBlock(Block block, int cycleTimeModifier, float costModifier) {
+        if(block == null || block == Blocks.AIR) {
+            ThaumicAPIMod.LOGGER.error("Attempted to register empty block as infusion altar augment.");
+            return;
+        }
+
         if(cycleTimeModifier <= -20) {
             ThaumicAPIMod.LOGGER.warn("Cycle Time Modifier for {} cannot be less than -19.", block.getRegistryName());
             cycleTimeModifier = -19;
