@@ -43,7 +43,7 @@ public abstract class EntityCultistPortalGreaterMixin extends EntityMob {
 
     @Inject(method = "spawnBoss", at = @At("HEAD"), cancellable = true)
     private void injectBossSpawnEventTAPI(CallbackInfo ci) {
-        EntityLivingBase toSpawn = ThaumicAPI.getCultistPortalRegistry().getWeightedBossSpawn(this);
+        EntityLivingBase toSpawn = ThaumicAPI.getCultistPortalRegistry().getWeightedBossSpawn(this.world);
 
         if(toSpawn != null) {
             if(toSpawn instanceof EntityCreature) {

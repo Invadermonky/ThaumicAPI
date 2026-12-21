@@ -118,15 +118,15 @@ public class CultistPortalRegistry {
     }
 
     @Nullable
-    public EntityLivingBase getWeightedBossSpawn(EntityLivingBase portal) {
+    public EntityLivingBase getWeightedBossSpawn(World world) {
         int totalWeight = this.BOSS_SPAWN_REGISTRY.stream().mapToInt(WeightedSpawn::getWeight).sum();
-        int rand = portal.getRNG().nextInt(totalWeight);
+        int rand = world.rand.nextInt(totalWeight);
         for(WeightedSpawn spawn : this.BOSS_SPAWN_REGISTRY) {
             if(rand > spawn.getWeight()) {
                 rand -= spawn.getWeight();
             } else {
                 EntityEntry entry = EntityRegistry.getEntry(spawn.getEntityClass());
-                return entry != null ? (EntityLivingBase) entry.newInstance(portal.world) : null;
+                return entry != null ? (EntityLivingBase) entry.newInstance(world) : null;
             }
         }
         return null;

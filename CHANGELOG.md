@@ -1,4 +1,10 @@
 # Changelog
+## [1.4.2]
+### Changed
+- Changed `CultistPortalRegistry` methods to make retrieving non-portal boss spawns easier
+
+---
+
 ## [1.4.1]
 ### Changed
 - Changed `CultistPortalRegistry` methods to make retrieving non-portal spawns easier
