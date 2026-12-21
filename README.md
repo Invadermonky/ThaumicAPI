@@ -8,9 +8,11 @@
 - Adds [`@WarpEvent`](https://github.com/Invadermonky/ThaumicAPI/blob/master/src/main/java/com/invadermonky/thaumicapi/api/warpevent/WarpEvent.java) functional registry interface and [`IWarpEvent`](https://github.com/Invadermonky/ThaumicAPI/blob/master/src/main/java/com/invadermonky/thaumicapi/api/warpevent/IWarpEvent.java) interface allowing the creation of new Thaumcraft Warp Events.
 - Adds `/tapi warpevent` command, allowing users to manually trigger specific warp events.
 - Adds JEI [`IIngredientType`](https://github.com/Invadermonky/ThaumicAPI/blob/master/src/main/java/com/invadermonky/thaumicapi/api/ThaumicAPIJEIPlugin.java) for AspectLists, allowing developers to easily draw aspects into JEI handlers. Includes built-in integration for ThaumicJEI.
+- Adds [`ThaumicAPI.getCultistPortalRegistry()`](https://github.com/Invadermonky/ThaumicAPI/blob/master/src/main/java/com/invadermonky/thaumicapi/api/ThaumicAPI.java), allowing addition of new entity spawns for Lesser and Greater Crimson Portals.
 
 ### Events
-- Adds [`PlayerWarpEvent`](https://github.com/Invadermonky/ThaumicAPI/blob/master/src/main/java/com/invadermonky/thaumicapi/api/event/player/PlayerWarpEvent.java) pre and post events, used to control or cancel warp events.
+- Adds [`CrimsonPortalSpawnEvent`](https://github.com/Invadermonky/ThaumicAPI/blob/master/src/main/java/com/invadermonky/thaumicapi/api/event/living/CrimsonPortalSpawnEvent.java) Lesser and Greater events, used to modify entities spawned from Crimson Portals.
+- Adds [`PlayerWarpEvent`](https://github.com/Invadermonky/ThaumicAPI/blob/master/src/main/java/com/invadermonky/thaumicapi/api/event/player/PlayerWarpEvent.java) Pre and Post events, used to control or cancel warp events.
 - Adds [`SustainTaintEvent`](https://github.com/Invadermonky/ThaumicAPI/blob/master/src/main/java/com/invadermonky/thaumicapi/api/event/world/SustainTaintEvent.java), used to control when and how taint blocks revert to normal blocks.
 - Adds [`TaintFibreSpreadEvent`](https://github.com/Invadermonky/ThaumicAPI/blob/master/src/main/java/com/invadermonky/thaumicapi/api/event/world/TaintFibreSpreadEvent.java), used to control taint block spread.
 
