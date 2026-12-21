@@ -1,6 +1,7 @@
 package com.invadermonky.thaumicapi.mixins.thaumcraft.entity;
 
 import com.invadermonky.thaumicapi.api.ThaumicAPI;
+import com.invadermonky.thaumicapi.api.entity.EnumPortalType;
 import com.invadermonky.thaumicapi.api.event.living.CrimsonPortalSpawnEvent;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
@@ -38,7 +39,7 @@ public abstract class EntityCultistPortalLesserMixin extends EntityMob {
             }
 
             float portalDamage = (float) (5 + this.rand.nextInt(5));
-            CrimsonPortalSpawnEvent.Lesser event = new CrimsonPortalSpawnEvent.Lesser(toSpawn, portal, portalDamage);
+            CrimsonPortalSpawnEvent event = new CrimsonPortalSpawnEvent(toSpawn, EnumPortalType.LESSER,  portal, portalDamage);
             MinecraftForge.EVENT_BUS.post(event);
             if(!event.isCanceled()) {
                 this.world.spawnEntity(toSpawn);

@@ -1,9 +1,8 @@
 package com.invadermonky.thaumicapi.registry.crimsonportals;
 
 import com.invadermonky.thaumicapi.ThaumicAPIMod;
+import com.invadermonky.thaumicapi.api.entity.EnumPortalType;
 import com.invadermonky.thaumicapi.api.entity.IPortalType;
-import com.invadermonky.thaumicapi.registry.crimsonportals.types.GreaterPortal;
-import com.invadermonky.thaumicapi.registry.crimsonportals.types.LesserPortal;
 import com.invadermonky.thaumicapi.utils.misc.WeightedSpawn;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraftforge.fml.common.registry.EntityEntry;
@@ -18,15 +17,10 @@ import java.util.*;
 public class CultistPortalRegistry {
     private static final CultistPortalRegistry INSTANCE = new CultistPortalRegistry();
 
-    public final IPortalType LESSER;
-    public final IPortalType GREATER;
-
     private final Map<IPortalType, Set<WeightedSpawn>> MINION_SPAWN_REGISTRY = new HashMap<>();
     private final Set<WeightedSpawn> BOSS_SPAWN_REGISTRY = new HashSet<>();
 
     public CultistPortalRegistry() {
-        this.LESSER = new LesserPortal();
-        this.GREATER = new GreaterPortal();
         this.registerThaumcraftSpawn(EntityCultistKnight.class, 33);
         this.registerThaumcraftSpawn(EntityCultistCleric.class, 77);
         this.registerBossSpawn(EntityCultistLeader.class, 100);
@@ -36,7 +30,7 @@ public class CultistPortalRegistry {
         return INSTANCE;
     }
 
-    public void registerSpawn(IPortalType portalType, Class<? extends EntityLivingBase> entity, int weight) {
+    public void registerCustomPortalSpawn(IPortalType portalType, Class<? extends EntityLivingBase> entity, int weight) {
         if(entity == null) {
             ThaumicAPIMod.LOGGER.error("Cannot register a null entity to spawn from crimson portals.");
         } else if(weight <= 0) {
@@ -47,12 +41,16 @@ public class CultistPortalRegistry {
         }
     }
 
-    public void registerThaumcraftSpawn(Class<? extends EntityLivingBase> entity, int weight) {
-        this.registerSpawn(LESSER, entity, weight);
-        this.registerSpawn(GREATER, entity, weight);
+    public void registerSpawn(EnumPortalType portalType, Class<? extends EntityLivingBase> entity, int weight) {
+        this.registerCustomPortalSpawn(portalType, entity, weight);
     }
 
-    public void removeSpawn(IPortalType portalType, Class<? extends EntityLivingBase> entity) {
+    public void registerThaumcraftSpawn(Class<? extends EntityLivingBase> entity, int weight) {
+        this.registerSpawn(EnumPortalType.LESSER, entity, weight);
+        this.registerSpawn(EnumPortalType.GREATER, entity, weight);
+    }
+
+    public void removeSpawn(EnumPortalType portalType, Class<? extends EntityLivingBase> entity) {
         this.MINION_SPAWN_REGISTRY.getOrDefault(portalType, Collections.emptySet()).removeIf(spawn -> spawn.getEntityClass().equals(entity));
     }
 

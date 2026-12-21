@@ -1,6 +1,7 @@
 package com.invadermonky.thaumicapi.mixins.thaumcraft.entity;
 
 import com.invadermonky.thaumicapi.api.ThaumicAPI;
+import com.invadermonky.thaumicapi.api.entity.EnumPortalType;
 import com.invadermonky.thaumicapi.api.event.living.CrimsonPortalSpawnEvent;
 import net.minecraft.entity.EntityCreature;
 import net.minecraft.entity.EntityLiving;
@@ -67,7 +68,7 @@ public abstract class EntityCultistPortalGreaterMixin extends EntityMob {
             ((EntityLiving) entityLiving).onInitialSpawn(this.world.getDifficultyForLocation(new BlockPos(entityLiving.getPosition())),  null);
         }
 
-        CrimsonPortalSpawnEvent.Greater event = new CrimsonPortalSpawnEvent.Greater(entityLiving, portal, portalDamage);
+        CrimsonPortalSpawnEvent event = new CrimsonPortalSpawnEvent(entityLiving, EnumPortalType.GREATER, portal, portalDamage);
         if(!MinecraftForge.EVENT_BUS.post(event)) {
             this.world.spawnEntity(entityLiving);
             entityLiving.playSound(SoundsTC.wandfail, 1.0F, 1.0F);
