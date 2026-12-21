@@ -22,8 +22,8 @@ public class CultistPortalRegistry {
 
     public CultistPortalRegistry() {
         this.registerThaumcraftSpawn(EntityCultistKnight.class, 33);
-        this.registerThaumcraftSpawn(EntityCultistCleric.class, 77);
-        this.registerBossSpawn(EntityCultistLeader.class, 100);
+        this.registerThaumcraftSpawn(EntityCultistCleric.class, 67);
+        this.registerGreaterPortalBoss(EntityCultistLeader.class, 80);
     }
 
     public static CultistPortalRegistry getInstance() {
@@ -50,8 +50,13 @@ public class CultistPortalRegistry {
         this.registerSpawn(EnumPortalType.GREATER, entity, weight);
     }
 
-    public void removeSpawn(EnumPortalType portalType, Class<? extends EntityLivingBase> entity) {
+    public void removeSpawn(IPortalType portalType, Class<? extends EntityLivingBase> entity) {
         this.MINION_SPAWN_REGISTRY.getOrDefault(portalType, Collections.emptySet()).removeIf(spawn -> spawn.getEntityClass().equals(entity));
+    }
+
+    public void removeThaumcraftSpawn(Class<? extends EntityLivingBase> entity) {
+        this.removeSpawn(EnumPortalType.LESSER, entity);
+        this.removeSpawn(EnumPortalType.GREATER, entity);
     }
 
     public Map<IPortalType, Set<WeightedSpawn>> getAllSpawns() {
@@ -71,11 +76,11 @@ public class CultistPortalRegistry {
         return Collections.emptySet();
     }
 
-    public void registerBossSpawn(Class<? extends EntityLivingBase> entity, int weight) {
+    public void registerGreaterPortalBoss(Class<? extends EntityLivingBase> entity, int weight) {
         if(entity == null) {
             ThaumicAPIMod.LOGGER.error("Cannot register a null boss entity to spawn from Greater Crimson Portals.");
         } else if(weight <= 0) {
-            ThaumicAPIMod.LOGGER.error("Cannot register {} with a boss spawn weight less than or equal to o.", entity);
+            ThaumicAPIMod.LOGGER.error("Cannot register {} with a boss spawn weight less than or equal to 0.", entity);
         } else {
             this.BOSS_SPAWN_REGISTRY.add(new WeightedSpawn(entity, weight));
         }

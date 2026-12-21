@@ -35,7 +35,7 @@ public abstract class EntityCultistPortalGreaterMixin extends EntityMob {
         EntityLivingBase toSpawn = ThaumicAPI.getCultistPortalRegistry().getWeightedPortalSpawn(this);
 
         if(toSpawn != null) {
-            float portalDamage = this.stage > 12 ? (float) (5 + this.rand.nextInt(5)) : 0;
+            float portalDamage = this.stage > 13 ? (float) (5 + this.rand.nextInt(5)) : 0;
             this.thaumicAPI$spawnEntity(toSpawn, portalDamage);
         }
         ci.cancel();
