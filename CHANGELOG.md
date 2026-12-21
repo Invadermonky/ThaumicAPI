@@ -1,4 +1,10 @@
 # Changelog
+## [1.4.1]
+### Changed
+- Changed `CultistPortalRegistry` methods to make retrieving non-portal spawns easier
+
+---
+
 ## [1.4.0]
 ### Added
 - Added overhauled Crimson Portal spawn handling. You can now register new entity spawns for lesser and greater crimson portals using `ThaumicAPI.getCultistPortalRegistry()`

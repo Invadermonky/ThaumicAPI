@@ -5,6 +5,7 @@ import com.invadermonky.thaumicapi.api.entity.EnumPortalType;
 import com.invadermonky.thaumicapi.api.entity.IPortalType;
 import com.invadermonky.thaumicapi.utils.misc.WeightedSpawn;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.world.World;
 import net.minecraftforge.fml.common.registry.EntityEntry;
 import net.minecraftforge.fml.common.registry.EntityRegistry;
 import org.jetbrains.annotations.Nullable;
@@ -59,21 +60,21 @@ public class CultistPortalRegistry {
         this.removeSpawn(EnumPortalType.GREATER, entity);
     }
 
+    public IPortalType getPortalType(EntityLivingBase portal) {
+        for(IPortalType type : this.MINION_SPAWN_REGISTRY.keySet()) {
+            if(type.getPortalClass().equals(portal.getClass())) {
+                return type;
+            }
+        }
+        return EnumPortalType.LESSER;
+    }
+
     public Map<IPortalType, Set<WeightedSpawn>> getAllSpawns() {
         return this.MINION_SPAWN_REGISTRY;
     }
 
     public Set<WeightedSpawn> getPortalSpawns(IPortalType portalType) {
-        return this.MINION_SPAWN_REGISTRY.get(portalType);
-    }
-
-    public Set<WeightedSpawn> getPortalSpawns(EntityLivingBase portal) {
-        for(IPortalType type : this.MINION_SPAWN_REGISTRY.keySet()) {
-            if(type.getPortalClass().equals(portal.getClass())) {
-                return this.MINION_SPAWN_REGISTRY.get(type);
-            }
-        }
-        return Collections.emptySet();
+        return this.MINION_SPAWN_REGISTRY.getOrDefault(portalType, Collections.emptySet());
     }
 
     public void registerGreaterPortalBoss(Class<? extends EntityLivingBase> entity, int weight) {
@@ -95,19 +96,25 @@ public class CultistPortalRegistry {
     }
 
     @Nullable
-    public EntityLivingBase getWeightedPortalSpawn(EntityLivingBase portal) {
-        Set<WeightedSpawn> spawns = this.getPortalSpawns(portal);
+    public EntityLivingBase getWeightedPortalSpawn(IPortalType type, World world) {
+        Set<WeightedSpawn> spawns = this.getPortalSpawns(type);
         int totalWeight = spawns.stream().mapToInt(WeightedSpawn::getWeight).sum();
-        int rand = portal.getRNG().nextInt(totalWeight);
+        int rand = world.rand.nextInt(totalWeight);
         for(WeightedSpawn spawn : spawns) {
             if(rand > spawn.getWeight()) {
                 rand -= spawn.getWeight();
             } else {
                 EntityEntry entry = EntityRegistry.getEntry(spawn.getEntityClass());
-                return entry != null ? (EntityLivingBase) entry.newInstance(portal.world) : null;
+                return entry != null ? (EntityLivingBase) entry.newInstance(world) : null;
             }
         }
         return null;
+    }
+
+    @Nullable
+    public EntityLivingBase getWeightedPortalSpawn(EntityLivingBase portal) {
+        IPortalType type = this.getPortalType(portal);
+        return this.getWeightedPortalSpawn(type, portal.world);
     }
 
     @Nullable
