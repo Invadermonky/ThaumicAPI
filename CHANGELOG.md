@@ -1,4 +1,10 @@
 # Changelog
+## [1.4.0]
+### Added
+- Added overhauled Crimson Portal spawn handling. You can now register new entity spawns for lesser and greater crimson portals using `ThaumicAPI.getCultistPortalRegistry()`
+
+---
+
 ## [1.3.1]
 ### Added
 - Added checks and error messages for invalid infusion altar augment values

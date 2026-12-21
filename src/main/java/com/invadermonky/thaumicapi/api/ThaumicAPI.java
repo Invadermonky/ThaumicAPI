@@ -2,8 +2,10 @@ package com.invadermonky.thaumicapi.api;
 
 import baubles.api.BaubleType;
 import baubles.api.IBauble;
+import com.invadermonky.thaumicapi.api.event.living.CrimsonPortalSpawnEvent;
 import com.invadermonky.thaumicapi.infusion.augments.InfusionAltarAugments;
 import com.invadermonky.thaumicapi.infusion.enchantments.InfusionEnchantmentHelper;
+import com.invadermonky.thaumicapi.registry.crimsonportals.CultistPortalRegistry;
 import com.invadermonky.thaumicapi.utils.helpers.ItemHelper;
 import com.invadermonky.thaumicapi.utils.helpers.ResearchHelper;
 import net.minecraft.block.Block;
@@ -96,5 +98,15 @@ public class ThaumicAPI {
      */
     public static void addInfusionAugmentBlock(Block block, int cycleTimeModifier, float costModifier) {
         InfusionAltarAugments.addInfusionAugmentBlock(block, cycleTimeModifier, costModifier);
+    }
+
+    /**
+     * Accesses the Cultist Portal spawn registry. You can use this to modify the list of entities
+     * spawned by crimson portals as well as specific entity spawn weight.
+     * <p>
+     * To modify the entities when they are spawned, use {@link CrimsonPortalSpawnEvent}.
+     */
+    public static CultistPortalRegistry getCultistPortalRegistry() {
+        return CultistPortalRegistry.getInstance();
     }
 }

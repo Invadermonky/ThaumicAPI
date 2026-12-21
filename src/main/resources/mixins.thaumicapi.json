@@ -8,6 +8,8 @@
   "mixins": [
     "block.BlockSmelterAuxMixin" ,
     "block.BlockSmelterVentMixin" ,
+    "entity.EntityCultistPortalGreaterMixin" ,
+    "entity.EntityCultistPortalLesserMixin" ,
     "events.PlayerEventsMixin" ,
     "events.WarpEventsMixin" ,
     "items.CasterManagerMixin" ,
