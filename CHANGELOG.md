@@ -2,6 +2,7 @@
 ## [1.4.0]
 ### Added
 - Added overhauled Crimson Portal spawn handling. You can now register new entity spawns for lesser and greater crimson portals using `ThaumicAPI.getCultistPortalRegistry()`
+- Added `CrimsonPortalSpawnEvent`, fired whenever an entity is spawned by a Crimson Portal
 
 ---
 
